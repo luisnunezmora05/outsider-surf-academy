@@ -141,7 +141,7 @@ function clientShell(params: {
                     <a href="mailto:info@outsidercustoms.com" style="font-size:12px;color:#5eead4;text-decoration:none;font-family:Arial,sans-serif;">info@outsidercustoms.com</a>
                   </td>
                   <td style="text-align:right;vertical-align:top;">
-                    <a href="https://wa.me/50686135937" style="display:inline-block;background:#25d366;color:#ffffff;font-size:12px;font-weight:700;font-family:Arial,sans-serif;text-decoration:none;padding:8px 14px;border-radius:8px;">💬 WhatsApp Us</a>
+                    <a href="https://wa.me/50664405395" style="display:inline-block;background:#25d366;color:#ffffff;font-size:12px;font-weight:700;font-family:Arial,sans-serif;text-decoration:none;padding:8px 14px;border-radius:8px;">💬 WhatsApp Us</a>
                   </td>
                 </tr>
                 <tr>
@@ -348,7 +348,7 @@ export async function sendCartSummaryEmail(data: CartSummaryEmailData): Promise<
               <td style="padding:12px 16px;">
                 <p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#1e293b;font-family:Arial,sans-serif;">Tamarindo, Costa Rica</p>
                 <p style="margin:0 0 8px;font-size:13px;color:#64748b;font-family:Arial,sans-serif;">Your instructor will confirm the exact meetup spot via WhatsApp before your session.</p>
-                <a href="https://wa.me/50686135937" style="font-size:12px;color:#0f766e;text-decoration:none;font-weight:600;font-family:Arial,sans-serif;">📲 Message us on WhatsApp →</a>
+                <a href="https://wa.me/50664405395" style="font-size:12px;color:#0f766e;text-decoration:none;font-weight:600;font-family:Arial,sans-serif;">📲 Message us on WhatsApp →</a>
               </td>
             </tr>
           </table>
@@ -424,7 +424,7 @@ export async function sendCartSummaryEmail(data: CartSummaryEmailData): Promise<
     ${sessionCards}
     ${totalBox}
     ${prepareSection}
-    <p style="margin:20px 0 0;font-size:13px;color:#94a3b8;font-family:Arial,sans-serif;">Questions? Reply to this email or message us on WhatsApp at <a href="https://wa.me/50686135937" style="color:#0f766e;text-decoration:none;font-weight:600;">+506 8613 5937</a>. We reply fast.</p>
+    <p style="margin:20px 0 0;font-size:13px;color:#94a3b8;font-family:Arial,sans-serif;">Questions? Reply to this email or message us on WhatsApp at <a href="https://wa.me/50664405395" style="color:#0f766e;text-decoration:none;font-weight:600;">+506 6440 5395</a>. We reply fast.</p>
   `
 
   const html = clientShell({
