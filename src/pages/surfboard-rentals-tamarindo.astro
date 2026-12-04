@@ -12,7 +12,8 @@ const crumbs = [
   { name: 'Surfboard Rentals', href: ROUTES.RENTALS },
 ]
 
-// TODO: replace $X / [X]% placeholders with the real rental rates and lesson-student discount.
+// Rental price: a flat $20 per day for every board (no hourly or weekly rates).
+// TODO: replace the [X]% placeholder with the real lesson-student discount.
 const boards = [
   {
     grad: 'bt1', photo: '[Photo: soft-top on the sand]',
@@ -45,12 +46,12 @@ const how = [
   { ico: '📱', b: 'Reserve or walk up', p: "Message us on WhatsApp to hold a board, or just come by — we're on the beach." },
   { ico: '🏄', b: 'Pickup', p: "We set up your board with leash and wax, and check you've got the right size." },
   { ico: '🪪', b: 'Deposit', p: 'A deposit or photo of your ID while you have the board — returned when you bring it back.' },
-  { ico: '🌙', b: 'Overnight & weekly', p: 'Keep it overnight for the morning, or by the week for the best rate.' },
+  { ico: '🌙', b: 'Overnight included', p: 'Your $20 day rental includes keeping the board overnight for the morning session.' },
   { ico: '🛠️', b: 'Damage', p: "Normal wear is on us; major dings are the renter's responsibility. We'll explain at pickup." },
 ]
 
 const faqs = [
-  { question: 'How much does it cost to rent a surfboard in Tamarindo?', answer: 'Rentals start at $X per day, with lower rates the longer you rent. A leash and wax are included, and lesson students get [X]% off for the rest of their trip. Prices in Tamarindo generally range from about $10 to $25 a day depending on the board and shop.' },
+  { question: 'How much does it cost to rent a surfboard in Tamarindo?', answer: 'A surfboard rental is $20 per day, for any board — soft-top, funboard or shortboard. A leash and wax are included, and lesson students get [X]% off for the rest of their trip. We rent by the day only; there are no hourly rates.' },
   { question: 'What surfboard should I rent as a beginner?', answer: "A soft-top longboard — every time. They're stable, easy to paddle and soft when you fall, which makes them the safest, most forgiving board to learn and practice on. We'll size it to you when you pick up." },
   { question: 'Where can I rent a surfboard in Tamarindo?', answer: 'Right on Tamarindo Beach from us — we\'re a surf school, so you pick up your board, paddle out, and drop it off at the same spot you surfed. No hauling a board across town. Message us on WhatsApp to reserve ahead, or just come find us.' },
   { question: 'Can I keep the surfboard overnight?', answer: "Yes — rent by the day and you can keep the board overnight at no extra charge. It's the move we recommend: the calmest, cleanest waves are often early morning, so having the board ready at dawn means you beat the crowds." },
@@ -58,7 +59,7 @@ const faqs = [
   { question: 'Can I rent a board for my kids?', answer: "Yes — we keep smaller soft-tops that are ideal and safe for kids. Tell us their age and size and we'll set them up with the right board. Soft-tops are the safest option since there's no hard fiberglass to bump into." },
   { question: 'Do I need to take a lesson before renting?', answer: "Not at all — anyone can rent. But if you've never surfed, one lesson first will save you a frustrating day of paddling, and you'll get a discount on rentals afterward. That lesson-then-rent combo is the fastest, cheapest way to actually enjoy surfing on your trip." },
   { question: "What's the difference between a soft-top, funboard and shortboard?", answer: "A soft-top is a stable, foam-topped board best for beginners and kids. A funboard is a step up — still stable but easier to turn — ideal once you can stand up. A shortboard is for experienced surfers. We'll talk to you for a minute and point you to whichever fits your level, not the priciest one." },
-  { question: 'Can I rent a surfboard for a whole week?', answer: "Definitely — weekly rentals are the best value, since the per-day rate drops the longer you keep the board. If you're in Tamarindo for a week and plan to surf most days, a weekly rental works out much cheaper than day by day. Tell us your dates for the weekly rate." },
+  { question: 'Can I rent a surfboard for a whole week?', answer: "Yes — rent for as many days as you like at the same $20 per day, and keep the board between sessions so it's ready every morning. Message us on WhatsApp with your dates and we'll hold a board for you." },
   { question: 'Is Tamarindo a good place to surf on my own after renting?', answer: "For beginners and improvers, yes — the main beach break has a sandy bottom, warm water and gentle inside waves. That said, conditions and tides change daily, so when you rent from us we'll tell you the right spot and time for your level that day — free with your board." },
 ]
 ---
@@ -77,7 +78,7 @@ const faqs = [
         </nav>
         <div class="hero-coords"><span class="dot"></span>Tamarindo · Guanacaste · Costa Rica</div>
         <h1>Surfboard Rentals in Tamarindo <span class="accent">— grab a board and paddle out</span></h1>
-        <p class="hero-sub">Soft-tops, funboards and shortboards by the hour, day or week — right on Tamarindo Beach. Quality boards, fair prices, and honest advice on what to ride today. Took a lesson with us? Your rentals come at a discount.</p>
+        <p class="hero-sub">Soft-tops, funboards and shortboards for $20 a day — right on Tamarindo Beach. Quality boards, fair prices, and honest advice on what to ride today. Took a lesson with us? Your rentals come at a discount.</p>
         <div class="hero-ctas">
           <a href="#prices" class="lp-btn lp-btn-sun">Check Rental Prices
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -92,23 +93,23 @@ const faqs = [
     <div class="pricetable wrap" id="prices">
       <div class="pt-card reveal">
         <div class="pt-head">
-          <div>Board type</div><div>Per hour</div><div>Per day</div><div>Per week</div>
+          <div>Board type</div><div>Per day</div>
         </div>
         <div class="pt-row">
           <div class="board">Soft-top <span>Beginners</span></div>
-          <div class="price">$X</div><div class="price">$X</div><div class="price">$X</div>
+          <div class="price">$20</div>
         </div>
         <div class="pt-row">
           <div class="board">Funboard <span>Improvers</span></div>
-          <div class="price">$X</div><div class="price">$X</div><div class="price">$X</div>
+          <div class="price">$20</div>
         </div>
         <div class="pt-row">
           <div class="board">Shortboard <span>Experienced</span></div>
-          <div class="price">$X</div><div class="price">$X</div><div class="price">$X</div>
+          <div class="price">$20</div>
         </div>
         <div class="pt-note">
           <span>✓ <b>Leash &amp; wax included</b></span>
-          <span>✓ <b>Multi-day discount</b> — lower daily rate the longer you rent</span>
+          <span>✓ <b>Overnight included</b> — keep it for the dawn session</span>
           <span>✓ <b>Lesson students get [X]% off</b></span>
         </div>
       </div>
@@ -268,9 +269,9 @@ const faqs = [
   /* PRICE TABLE — its dark header emerges from the dark wave */
   .pricetable { margin-top:-56px; position:relative; z-index:5; }
   .pt-card { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
-  .pt-head { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; background:var(--ink); color:#fff; }
+  .pt-head { display:grid; grid-template-columns:1.4fr 1fr; background:var(--ink); color:#fff; }
   .pt-head div { padding:16px 22px; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; }
-  .pt-row { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; border-top:1px solid rgba(6,50,46,.08); }
+  .pt-row { display:grid; grid-template-columns:1.4fr 1fr; border-top:1px solid rgba(6,50,46,.08); }
   .pt-row div { padding:18px 22px; display:flex; align-items:center; }
   .pt-row .board { font-weight:700; }
   .pt-row .board span { font-family:var(--font-mono); font-size:.66rem; color:var(--ink-soft); font-weight:400; display:block; text-transform:uppercase; letter-spacing:.05em; }
@@ -355,7 +356,7 @@ const faqs = [
   }
   @media (max-width:640px) {
     .sl section { padding:58px 0; }
-    .pt-head, .pt-row { grid-template-columns:1.3fr 1fr 1fr 1fr; font-size:.82rem; }
+    .pt-head, .pt-row { grid-template-columns:1.3fr 1fr; font-size:.82rem; }
     .pt-head div, .pt-row div { padding:12px 12px; }
     .pt-row .price { font-size:1rem; }
     .how-grid { grid-template-columns:1fr; }

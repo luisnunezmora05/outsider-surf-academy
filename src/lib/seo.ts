@@ -99,7 +99,7 @@ export const SEO: Record<string, PageSEO> = {
   '/surfboard-rentals-tamarindo': {
     title: 'Surfboard Rentals in Tamarindo | Outsider Surf Academy',
     description:
-      'Quality surfboard rentals in Tamarindo — softtops, funboards and shortboards by the hour, day or week, right on Tamarindo Beach.',
+      'Quality surfboard rentals in Tamarindo — soft-tops, funboards and shortboards for $20 a day, leash and wax included, right on Tamarindo Beach.',
     keyfocus: 'surfboard rentals tamarindo',
     synonyms: ['surf board rental tamarindo', 'rent a surfboard tamarindo'],
     related: ['surf lessons tamarindo', 'surf school tamarindo'],
