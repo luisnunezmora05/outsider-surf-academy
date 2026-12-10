@@ -1,0 +1,153 @@
+---
+export const prerender = true
+import { Image } from 'astro:assets'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import BreadcrumbSchema from '../../components/seo/BreadcrumbSchema.astro'
+import BlogPostingSchema from '../../components/seo/BlogPostingSchema.astro'
+import { ROUTES } from '../../lib/seo'
+
+import cover from '../../assets/images/blog/a-day-at-our-surf-school/surfer-riding-wave-tamarindo.jpg'
+import foliage from '../../assets/images/blog/a-day-at-our-surf-school/tropical-foliage-guanacaste.jpg'
+import monkey from '../../assets/images/blog/a-day-at-our-surf-school/howler-monkey-tamarindo.jpg'
+import palms from '../../assets/images/blog/a-day-at-our-surf-school/palm-trees-tamarindo.jpg'
+import paddleOut from '../../assets/images/blog/a-day-at-our-surf-school/surfer-heading-into-the-water.jpg'
+import beachBreak from '../../assets/images/blog/a-day-at-our-surf-school/beach-break-guanacaste.jpg'
+import sunsetBay from '../../assets/images/blog/a-day-at-our-surf-school/sunset-over-tamarindo-bay.jpg'
+import horses from '../../assets/images/blog/a-day-at-our-surf-school/horseback-sunset-tamarindo-beach.jpg'
+import photographer from '../../assets/images/blog/a-day-at-our-surf-school/photographer-sunset-shoreline.jpg'
+import beachBar from '../../assets/images/blog/a-day-at-our-surf-school/beach-bar-string-lights-sunset.jpg'
+
+const slug = '/blog/a-day-at-our-surf-school'
+const h1 = 'Sunsets, Waves, and Pure Life: A Day at Our Surf School'
+const title = 'A Day at Our Surf School in Tamarindo: Waves & Sunsets'
+const description =
+  'Wildlife walks, beginner-friendly waves and golden sunsets: follow a typical day at Outsider Surf Academy in Tamarindo, Costa Rica, from first paddle to dusk.'
+const datePublished = '2026-12-09'
+const ogImage = '/images/blog/a-day-at-our-surf-school-og.jpg'
+
+const crumbs = [
+  { name: 'Home', href: ROUTES.HOME },
+  { name: 'Surf Blog', href: ROUTES.BLOG },
+  { name: 'A Day at Our Surf School', href: slug },
+]
+
+const imgSizes = '(max-width: 760px) 100vw, 380px'
+const wideSizes = '(max-width: 760px) 100vw, 760px'
+---
+
+<BaseLayout title={title} description={description} slug={slug} image={ogImage} type="article" keyfocus="surf school tamarindo" transparentNav={true}>
+  <BreadcrumbSchema slot="head" items={crumbs} />
+  <BlogPostingSchema slot="head" title={h1} description={description} slug={slug} datePublished={datePublished} image={ogImage} />
+
+  <article class="post">
+    <!-- ═══════════ HERO ═══════════ -->
+    <header class="post-hero">
+      <Image src={cover} alt="Surfer riding a green wave as whitewater rolls toward the shore" class="post-hero-img" widths={[800, 1280, 1920]} quality={75} sizes="100vw" loading="eager" fetchpriority="high" />
+      <div class="post-hero-shade" aria-hidden="true"></div>
+      <div class="post-hero-inner">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href={ROUTES.HOME}>Home</a> / <a href={ROUTES.BLOG}>Surf Blog</a>
+        </nav>
+        <span class="post-cat">Surf Life</span>
+        <h1>{h1}</h1>
+        <p class="post-meta"><time datetime={datePublished}>December 9, 2026</time> · 4 min read · Outsider Surf Academy</p>
+      </div>
+    </header>
+
+    <div class="post-body">
+      <p class="post-lead">Have you ever dreamed of gliding across the water, feeling the ocean breeze, and completely unplugging from your everyday routine? At our surf school, that dream is our daily reality. It’s not just about learning how to stand up on a board—it’s about stepping into a lifestyle where nature sets the pace and every day brings unforgettable moments.</p>
+      <p>Come along for a typical day with us, from the first hints of tropical wildlife to the final glow of nightfall by the beach.</p>
+
+      <!-- Connecting with Nature -->
+      <h2>Connecting with Nature</h2>
+      <p>Our adventure doesn’t start in the water; it begins in the lush biodiversity surrounding our coast. Before putting on a rash guard or grabbing a board, we love taking a moment to soak in the scenery. Dense green tropical foliage frames the path toward the coast. If you keep your eyes up as we walk through the trees, you might spot some of our liveliest local neighbors—monkeys climbing through the branches overhead. Pausing to notice the land and wildlife around us builds a deeper respect for the entire coastal ecosystem before we ever paddle out.</p>
+
+      <div class="photo-grid three">
+        <figure><Image src={foliage} alt="Dense green tropical leaves along the path to the beach" widths={[400, 828]} quality={75} sizes={imgSizes} /></figure>
+        <figure><Image src={monkey} alt="Howler monkey sitting on a branch in the tree canopy" widths={[400, 828]} quality={75} sizes={imgSizes} /></figure>
+        <figure><Image src={palms} alt="Tall palm trees against a clear tropical sky" widths={[400, 828]} quality={75} sizes={imgSizes} /></figure>
+      </div>
+
+      <!-- Into the Water -->
+      <h2>Into the Water: The Thrill of Riding Waves</h2>
+      <p>Once we’ve warmed up on the sand and gone over paddling basics, pop-ups, and ocean safety, it’s time for the main event. Whether you’re catching your very first whitewater wave or working on trimming along a green face, our instructors are right there to guide you at your own pace.</p>
+
+      <figure class="photo-wide"><Image src={paddleOut} alt="Surfer carrying a board into the whitewater on a sunny beach" widths={[828, 1280]} quality={75} sizes={wideSizes} /></figure>
+
+      <p>The break offers fun, approachable waves where surfers can find their rhythm and feel the rush of moving across the water. There’s nothing quite like locking into a wave, focusing solely on balance and timing, and letting everything else fade into the background.</p>
+
+      <figure class="photo-wide"><Image src={beachBreak} alt="Waves breaking along a wide sandy beach under a blue sky" widths={[828, 1280]} quality={75} sizes={wideSizes} /></figure>
+
+      <!-- Sunset -->
+      <h2>Sunset: The Golden Finale</h2>
+      <p>By late afternoon, arms are pleasantly tired and smiles come easy as the sky puts on its daily show. Watching the sun drop toward the horizon is a shared ritual everyone looks forward to.</p>
+
+      <div class="photo-grid">
+        <figure><Image src={sunsetBay} alt="Orange sun setting over the ocean, framed by dark coastal branches" widths={[400, 828]} quality={75} sizes={imgSizes} /></figure>
+        <figure><Image src={horses} alt="Silhouette of a horseback rider on the beach at sunset with a sailboat offshore" widths={[400, 828]} quality={75} sizes={imgSizes} /></figure>
+      </div>
+
+      <p>As warm golden and orange light spreads across the water, it’s the best time to unwind along the shoreline, replay the day’s best waves, and snap a few photos of the view. Out on the water, local fishing boats sit quietly against the glowing horizon, while dark coastal branches frame the fading light near shore. As the sun dips lower and sinks toward the sea, the rich orange glow leaves a calm energy that resets you for the next morning.</p>
+
+      <figure class="photo-wide tall"><Image src={photographer} alt="Person photographing the sunset while standing at the water's edge" widths={[828, 1280]} quality={75} sizes={wideSizes} /></figure>
+
+      <!-- Community -->
+      <h2>Community, Stories, and Good Vibes</h2>
+      <p>Surfing doesn’t end when you walk up the beach. Once dusk settles in, string lights and beachside hangouts come alive near the shore. That’s where students, coaches, and locals gather to swap stories, check tomorrow’s swell forecast, grab food or a cold drink, and listen to the surf rolling in. Those post-session hangouts are often where fellow students turn into lifelong friends—and where the real spirit of surf community comes to life.</p>
+
+      <figure class="photo-wide tall"><Image src={beachBar} alt="Beachside hangout with string lights and picnic tables at sunset" widths={[828, 1280]} quality={75} sizes={wideSizes} /></figure>
+
+      <!-- CTA -->
+      <h2>Ready to Jump In?</h2>
+      <p>No matter your age, fitness level, or prior experience on a surfboard, we tailor sessions so you can learn safely, have fun, and progress comfortably. The ocean, the sunsets, and the coastal vibe are waiting.</p>
+
+      <aside class="post-cta">
+        <p class="post-cta-title">Book your surf lesson today and start your own story in the waves!</p>
+        <div class="post-cta-btns">
+          <a href={ROUTES.BOOK} class="btn btn-sun">Book a Surf Lesson</a>
+          <a href={ROUTES.SURF_LESSONS} class="btn btn-ghost">See Surf Lessons</a>
+        </div>
+      </aside>
+
+      <p class="post-back"><a href={ROUTES.BLOG}>← Back to the Surf Blog</a></p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-hero { position:relative; min-height:clamp(440px,70vh,640px); display:flex; align-items:flex-end; color:#fff; overflow:hidden; }
+  .post-hero :global(.post-hero-img) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .post-hero-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(6,50,46,.55) 0%,rgba(6,50,46,.15) 35%,rgba(6,50,46,.85) 100%); }
+  .post-hero-inner { position:relative; z-index:1; max-width:860px; margin:0 auto; width:100%; padding:120px 24px 56px; }
+  .crumb { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.04em; color:rgba(255,255,255,.8); margin-bottom:18px; }
+  .crumb a { color:rgba(255,255,255,.8); text-decoration:none; }
+  .crumb a:hover { color:#fff; }
+  .post-cat { display:inline-block; font-family:var(--font-mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; background:var(--gold); color:var(--ink); padding:5px 12px; border-radius:999px; margin-bottom:16px; font-weight:700; }
+  .post-hero h1 { font-family:var(--font-display); font-weight:600; font-size:clamp(2rem,4.6vw,3.3rem); line-height:1.12; letter-spacing:-.01em; color:#fff; }
+  .post-meta { margin-top:18px; font-family:var(--font-mono); font-size:.76rem; color:rgba(255,255,255,.85); }
+
+  .post-body { max-width:760px; margin:0 auto; padding:56px 24px 88px; font-size:1.08rem; line-height:1.75; color:var(--ink); }
+  .post-body p { margin:0 0 1.2em; }
+  .post-lead { font-size:1.22rem; line-height:1.65; }
+  .post-body h2 { font-family:var(--font-display); font-weight:600; font-size:clamp(1.5rem,3vw,1.95rem); line-height:1.2; margin:2.2em 0 .7em; color:var(--ink); }
+
+  .post-body figure { margin:2em 0; }
+  .post-body figure :global(img) { width:100%; height:100%; object-fit:cover; border-radius:var(--radius); display:block; }
+  .photo-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin:2em 0; }
+  .photo-grid.three { grid-template-columns:repeat(3,1fr); }
+  .photo-grid figure { margin:0; aspect-ratio:3/4; }
+  .photo-wide { aspect-ratio:3/2; }
+  .photo-wide.tall { aspect-ratio:4/5; }
+
+  .post-cta { margin:2.4em 0 2em; padding:32px; border-radius:var(--radius); background:var(--foam); text-align:center; }
+  .post-cta-title { font-family:var(--font-display); font-size:1.35rem; font-weight:600; line-height:1.3; margin-bottom:20px !important; }
+  .post-cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .post-back a { font-family:var(--font-mono); font-size:.82rem; color:var(--teal-deep); text-decoration:none; }
+  .post-back a:hover { text-decoration:underline; }
+
+  @media (max-width:760px) {
+    .photo-grid.three { grid-template-columns:repeat(2,1fr); }
+    .photo-grid.three figure:last-child { grid-column:span 2; aspect-ratio:3/2; }
+    .post-cta { padding:24px 18px; }
+  }
+</style>
