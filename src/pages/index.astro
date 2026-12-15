@@ -43,8 +43,8 @@ const faqs = [
               <span><b>Rated 5.0</b> on Google by our students</span>
             </div>
           </div>
-          <div class="hero-conditions" aria-label="Today's surf conditions in Tamarindo">
-            <span class="hc-live">Conditions now</span>
+          <div class="hero-conditions" aria-label="Typical surf conditions in Tamarindo">
+            <span class="hc-live">Typical conditions</span>
             <span class="hc-sep"></span>
             <span class="hc-item"><b>1.4m</b><span>Swell</span></span>
             <span class="hc-sep"></span>
@@ -84,7 +84,7 @@ const faqs = [
         <div class="section-head reveal">
           <span class="eyebrow center">Choose your format</span>
           <h2>Surf lessons for <em>every level</em></h2>
-          <p>Never touched a surfboard, or surfed once five years ago? Perfect — that’s exactly who we teach in Tamarindo every day.</p>
+          <p>Never touched a surfboard, or surfed once five years ago? Perfect — that’s exactly who we teach in Tamarindo every day. <a href={ROUTES.SURF_LESSONS} class="inline-link">Compare all our surf lessons in Tamarindo →</a></p>
         </div>
         <div class="cards">
 
@@ -148,7 +148,7 @@ const faqs = [
       <div class="lpw">
         <div class="two-col">
           <div class="img-frame reveal">
-            <img src="/images/surf-school-tamarindo-beginner-lesson.jpeg" alt="Beginner surf lesson on a sandy-bottom beach with a bilingual instructor" loading="lazy" />
+            <img src="/images/surf-school-tamarindo-beginner-lesson.jpeg" alt="Beginner surf lesson on a sandy-bottom beach with a bilingual instructor" width="640" height="640" loading="lazy" decoding="async" />
             <span class="img-tag"><b>Capped at 4</b> students per instructor</span>
           </div>
           <div class="prose reveal">
@@ -216,7 +216,7 @@ const faqs = [
       <div class="lpw">
         <div class="two-col reverse">
           <div class="img-frame reveal">
-            <img src="/images/surf-school-tamarindo-beach-surf-instructor-student.jpeg" alt="Certified bilingual surf instructor coaching a student in Tamarindo, Costa Rica" loading="lazy" />
+            <img src="/images/surf-school-tamarindo-beach-surf-instructor-student.jpeg" alt="Certified bilingual surf instructor coaching a student in Tamarindo, Costa Rica" width="1280" height="853" loading="lazy" decoding="async" />
             <span class="img-tag"><b>Local</b> · bilingual · certified</span>
           </div>
           <div class="prose reveal">
@@ -276,7 +276,7 @@ const faqs = [
             <h2>Surfboard Rentals in Tamarindo</h2>
             <p>Already know how to surf? We rent quality boards — softtops, funboards and shortboards — for $20 a day, right on Tamarindo Beach.</p>
           </div>
-          <a href={ROUTES.RENTALS} class="lp-btn lp-btn-white">See Boards &amp; Prices</a>
+          <a href={ROUTES.RENTALS} class="lp-btn lp-btn-white">See Surfboard Rentals &amp; Prices</a>
         </div>
       </div>
     </section>
@@ -353,6 +353,7 @@ const faqs = [
   .section-head h2 { font-family:var(--font-d); font-optical-sizing:auto; font-size:clamp(2.1rem,4.4vw,3.1rem); font-weight:500; letter-spacing:-.015em; line-height:1.08; margin:1rem 0 .9rem; color:var(--ink); }
   .section-head h2 em { font-style:italic; color:var(--teal-700); font-weight:400; }
   .section-head p { color:var(--muted); font-size:1.06rem; }
+  .section-head .inline-link { display:inline-block; margin-top:.4rem; color:var(--teal-deep); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
 
   /* buttons */
   .lp-btn { display:inline-flex; align-items:center; gap:.55rem; padding:.95rem 1.8rem; border-radius:50px; font-family:var(--font-b); font-size:.95rem; font-weight:600; cursor:pointer; border:none; transition:transform .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease), color .25s var(--ease); }
@@ -390,7 +391,6 @@ const faqs = [
 
   .hero-conditions { display:inline-flex; align-items:center; gap:1.15rem; flex-wrap:wrap; margin-top:2.4rem; padding:.85rem 1.35rem; background:rgba(6,50,46,.30); border:1px solid rgba(255,255,255,.18); border-radius:14px; -webkit-backdrop-filter:saturate(140%) blur(12px); backdrop-filter:saturate(140%) blur(12px); }
   .hc-live { font-family:var(--font-m); font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); display:inline-flex; align-items:center; gap:.5rem; }
-  .hc-live::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--teal); animation:lp-pulse 2.4s ease-out infinite; }
   .hc-item { display:flex; align-items:baseline; gap:.42rem; font-family:var(--font-m); }
   .hc-item b { color:#fff; font-size:.92rem; font-weight:700; }
   .hc-item b.good { color:var(--teal); }

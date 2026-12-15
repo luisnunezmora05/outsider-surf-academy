@@ -2,9 +2,17 @@
 export const prerender = true
 import BaseLayout from '../layouts/BaseLayout.astro'
 import FAQSchema from '../components/seo/FAQSchema.astro'
+import BreadcrumbSchema from '../components/seo/BreadcrumbSchema.astro'
 import { seoData, ROUTES } from '../lib/seo'
 
 const seo = seoData.surfLessons
+
+const crumbs = [
+  { name: 'Home', href: ROUTES.HOME },
+  { name: 'Surf Lessons in Tamarindo', href: ROUTES.SURF_LESSONS },
+]
+
+// `photo` = the real photo each card still needs (not rendered until it exists).
 
 const lessons = [
   {
@@ -57,6 +65,7 @@ const faqs = [
 ---
 
 <BaseLayout title={seo.title} description={seo.description} slug={seo.slug} keyfocus={seo.keyfocus} image={seo.image} synonyms={seo.synonyms} transparentNav={true}>
+  <BreadcrumbSchema slot="head" items={crumbs} />
   <FAQSchema slot="head" items={faqs} />
 
   <div class="sl">
@@ -64,6 +73,9 @@ const faqs = [
     <!-- ═══════════ HERO ═══════════ -->
     <header class="hero">
       <div class="hero-inner">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href={ROUTES.HOME}>Home</a> / Surf Lessons in Tamarindo
+        </nav>
         <div class="hero-coords"><span class="dot"></span>Tamarindo · Guanacaste · Costa Rica</div>
         <h1>Surf Lessons in Tamarindo, Costa Rica <span class="accent">— pick yours and paddle out today</span></h1>
         <p class="hero-sub">Private, semi-private, group and kids lessons on Tamarindo Beach — for total beginners and anyone looking to improve. Board, rash guard and a bilingual instructor included with every lesson.</p>
@@ -99,7 +111,7 @@ const faqs = [
         <div class="lessons-grid">
           {lessons.map(l => (
             <article class="lcard reveal">
-              <div class:list={['lcard-top', l.grad]}>{l.photo}</div>
+              <div class:list={['lcard-top', l.grad]} aria-hidden="true"></div>
               <div class="lcard-body">
                 <h3>{l.name}</h3>
                 <div class="lprice">{l.price} {l.unit && <small>{l.unit}</small>}</div>
@@ -225,7 +237,7 @@ const faqs = [
             <h2>Surfboard Rentals in Tamarindo</h2>
             <p>Already know how to surf? We rent quality boards — softtops, funboards and shortboards — for $20 a day, right on the beach.</p>
           </div>
-          <a href={ROUTES.RENTALS} class="lp-btn lp-btn-white">See Boards &amp; Prices</a>
+          <a href={ROUTES.RENTALS} class="lp-btn lp-btn-white">See Surfboard Rentals &amp; Prices</a>
         </div>
       </div>
     </section>

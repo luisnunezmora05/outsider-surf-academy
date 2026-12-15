@@ -1,12 +1,19 @@
 ---
 export const prerender = true
 import ServicePage from '../components/sections/ServicePage.astro'
-import { seoData } from '../lib/seo'
+import { seoData, ROUTES } from '../lib/seo'
 
 const seo = seoData.kidsSurfLessons
+const crumbs = [
+  { name: 'Home', href: ROUTES.HOME },
+  { name: 'Surf Lessons in Tamarindo', href: ROUTES.SURF_LESSONS },
+  { name: 'Kids & Family', href: ROUTES.KIDS },
+]
 ---
 <ServicePage
   seo={seo}
+  crumbs={crumbs}
+  highlightsTitle="Why families choose Outsider Surf Academy"
   eyebrow="Kids & Family Lessons"
   h1="Kids & Family Surf Lessons in Tamarindo"
   intro="Kids from age 6 learn in shallow water with an instructor within arm’s reach, on big stable soft-top boards. Parents can join the same lesson and learn together. Fair warning: your kids will probably stand up before you do."

@@ -9,10 +9,11 @@ export interface Props {
   type?: string
   synonyms?: string[]
 }
-const { title, description, slug, keyfocus, image = '/images/hero-home.jpg', noindex = false, type = 'website', synonyms = [] } = Astro.props
+const { title, description, slug, keyfocus, image = '/images/og-default.jpg', noindex = false, type = 'website', synonyms = [] } = Astro.props
 const site = 'https://www.outsidercustoms.com'
 const canonical = slug === '/' ? site : `${site}${slug}`
 const ogImage = `${site}${image}`
+const businessImage = `${site}/images/og-default.jpg`
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -25,7 +26,7 @@ const jsonLd = {
       url: site,
       telephone: '+50664405395',
       email: 'info@outsidercustoms.com',
-      image: ogImage,
+      image: businessImage,
       logo: `${site}/images/logo-schema.png`,
       priceRange: '$50-$240',
       currenciesAccepted: 'USD, CRC',
@@ -37,7 +38,6 @@ const jsonLd = {
         'https://www.google.com/search?kgmid=/g/11ts0fd15h',
       ],
       openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '08:00', closes: '17:00' }],
-      aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '1', bestRating: '5', worstRating: '1' },
     },
     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, ...(keyfocus || synonyms.length > 0 ? { keywords: [keyfocus, ...synonyms].filter(Boolean).join(', ') } : {}), isPartOf: { '@id': `${site}/#website` }, inLanguage: 'en' },
     {
@@ -53,7 +53,7 @@ const jsonLd = {
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex,nofollow" />}
+{noindex && <meta name="robots" content="noindex" />}
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonical} />
 <meta property="og:title" content={title} />

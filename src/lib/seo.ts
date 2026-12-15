@@ -35,13 +35,13 @@ export const SEO: Record<string, PageSEO> = {
       'beginner surf lessons tamarindo',
       'surf lessons guanacaste',
     ],
-    ogImage: '/images/hero-home.jpg',
+    ogImage: '/images/og-default.jpg',
   },
 
   '/surf-lessons-tamarindo': {
     title: 'Surf Lessons in Tamarindo, Costa Rica | Outsider Surf Academy',
     description:
-      'Book surf lessons in Tamarindo, Costa Rica with Outsider Surf Academy. Private, semi-private, group & kids lessons from $50 — all equipment included. Stand up on your first lesson.',
+      'Surf lessons in Tamarindo, Costa Rica for every level: private, semi-private, group and kids from $50, all equipment included. Stand up on your first lesson.',
     keyfocus: 'surf lessons tamarindo costa rica',
     synonyms: [
       'surf lessons tamarindo prices',
@@ -53,7 +53,7 @@ export const SEO: Record<string, PageSEO> = {
       'private surf lessons tamarindo',
       'group surf lessons tamarindo',
     ],
-    ogImage: '/images/hero-home.jpg',
+    ogImage: '/images/og-default.jpg',
   },
 
   '/private-surf-lessons-tamarindo': {
@@ -63,17 +63,17 @@ export const SEO: Record<string, PageSEO> = {
     keyfocus: 'private surf lessons tamarindo',
     synonyms: ['1 on 1 surf lessons tamarindo', 'private surf instructor tamarindo'],
     related: ['couples surf lessons tamarindo', 'beginner surf lessons tamarindo'],
-    ogImage: '/images/hero-home.jpg',
+    ogImage: '/images/og-default.jpg',
   },
 
   '/semi-private-surf-lessons-tamarindo': {
-    title: 'Semi-Private Surf Lessons in Tamarindo (2–3 people) | Outsider',
+    title: 'Semi-Private Surf Lessons in Tamarindo | Outsider Surf',
     description:
       'Semi-private surf lessons in Tamarindo for couples and friends. Share one instructor, keep individual corrections, at a lower price per person.',
     keyfocus: 'semi private surf lessons tamarindo',
     synonyms: ['couples surf lessons tamarindo', 'surf lessons for two tamarindo'],
     related: ['private surf lessons tamarindo', 'group surf lessons tamarindo'],
-    ogImage: '/images/hero-home.jpg',
+    ogImage: '/images/og-default.jpg',
   },
 
   '/group-surf-lessons-tamarindo': {
@@ -83,17 +83,17 @@ export const SEO: Record<string, PageSEO> = {
     keyfocus: 'group surf lessons tamarindo',
     synonyms: ['beginner group surf lessons tamarindo', 'cheap surf lessons tamarindo'],
     related: ['surf lessons for friends tamarindo', 'solo traveler surf lessons tamarindo'],
-    ogImage: '/images/hero-home.jpg',
+    ogImage: '/images/og-default.jpg',
   },
 
   '/kids-surf-lessons-tamarindo': {
-    title: 'Kids & Family Surf Lessons in Tamarindo | Outsider Surf Academy',
+    title: 'Kids & Family Surf Lessons in Tamarindo | Outsider Surf',
     description:
       'Safe kids surf lessons in Tamarindo from age 6, in shallow water with an instructor within arm’s reach. Parents can join the same lesson.',
     keyfocus: 'kids surf lessons tamarindo',
     synonyms: ['family surf lessons tamarindo', 'surf lessons for kids tamarindo'],
     related: ['beginner surf lessons tamarindo', 'private surf lessons tamarindo'],
-    ogImage: '/images/hero-home.jpg',
+    ogImage: '/images/og-default.jpg',
   },
 
   '/surfboard-rentals-tamarindo': {
@@ -103,7 +103,7 @@ export const SEO: Record<string, PageSEO> = {
     keyfocus: 'surfboard rentals tamarindo',
     synonyms: ['surf board rental tamarindo', 'rent a surfboard tamarindo'],
     related: ['surf lessons tamarindo', 'surf school tamarindo'],
-    ogImage: '/images/hero-home.jpg',
+    ogImage: '/images/og-default.jpg',
   },
 
   '/about-outsider-surf-academy': {
@@ -113,7 +113,7 @@ export const SEO: Record<string, PageSEO> = {
     keyfocus: 'best surf school tamarindo',
     synonyms: ['surf schools tamarindo', 'top surf school tamarindo'],
     related: ['surf instructors tamarindo', 'bilingual surf instructors costa rica'],
-    ogImage: '/images/hero-home.jpg',
+    ogImage: '/images/og-default.jpg',
   },
 
   '/book-now': {
@@ -123,7 +123,7 @@ export const SEO: Record<string, PageSEO> = {
     keyfocus: 'book surf lessons tamarindo',
     synonyms: ['surf lesson booking tamarindo'],
     related: ['surf lesson prices tamarindo', 'private surf lessons tamarindo'],
-    ogImage: '/images/hero-home.jpg',
+    ogImage: '/images/og-default.jpg',
   },
 }
 
@@ -134,7 +134,7 @@ const FALLBACK_SEO: PageSEO = {
   keyfocus: 'surf school tamarindo',
   synonyms: [],
   related: [],
-  ogImage: '/images/hero-home.jpg',
+  ogImage: '/images/og-default.jpg',
 }
 
 const withRoute = (path: string, overrides: Partial<PageSEO> = {}): PageSEOWithRoute => {

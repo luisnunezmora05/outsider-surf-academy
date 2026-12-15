@@ -2,10 +2,12 @@
 // Reusable SEO service-page template for Outsider Surf Academy.
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import FAQSchema from '../seo/FAQSchema.astro'
+import BreadcrumbSchema from '../seo/BreadcrumbSchema.astro'
 import { ROUTES } from '../../lib/seo'
 
 export interface Bullet { b: string; p: string }
 export interface Faq { question: string; answer: string }
+export interface Crumb { name: string; href: string }
 
 export interface Props {
   seo: { title: string; description: string; slug: string; keyfocus?: string; image?: string; synonyms?: string[] }
@@ -19,21 +21,32 @@ export interface Props {
   includes: string[]
   faqs?: Faq[]
   ctaLabel?: string
+  crumbs?: Crumb[]       // breadcrumb trail, last item = this page
+  highlightsTitle?: string
 }
 
 const {
   seo, eyebrow, h1, intro, price, priceUnit = '/ person',
   heroPh = 'from-teal to-teal-light', highlights, includes, faqs = [], ctaLabel = 'Check Availability',
+  crumbs = [], highlightsTitle = 'Why book with us',
 } = Astro.props
 ---
 
 <BaseLayout title={seo.title} description={seo.description} slug={seo.slug} keyfocus={seo.keyfocus} image={seo.image} synonyms={seo.synonyms}>
   {faqs.length > 0 && <FAQSchema slot="head" items={faqs} />}
+  {crumbs.length > 0 && <BreadcrumbSchema slot="head" items={crumbs} />}
 
   <!-- ── HERO ──────────────────────────────────────────────────────────────── -->
   <section class="section pb-12">
     <div class="wrap grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <div>
+        {crumbs.length > 0 && (
+          <nav class="text-[.78rem] text-ink-soft mb-4" aria-label="Breadcrumb">
+            {crumbs.map((c, i) => i < crumbs.length - 1
+              ? <><a href={c.href} class="hover:underline">{c.name}</a> / </>
+              : <span>{c.name}</span>)}
+          </nav>
+        )}
         <span class="eyebrow">{eyebrow}</span>
         <h1 class="font-display font-semibold" style="font-size:clamp(2rem,4.4vw,3rem)">{h1}</h1>
         <p class="lead mt-5 text-[1.05rem]">{intro}</p>
@@ -43,14 +56,13 @@ const {
           <a href={ROUTES.CONTACT} class="btn btn-ghost">Ask on WhatsApp</a>
         </div>
       </div>
-      <div class={`rounded-brand shadow-brand h-[320px] flex items-end p-6 text-white font-semibold bg-gradient-to-br ${heroPh}`}>
-        [Foto: {eyebrow.toLowerCase()} en Tamarindo]
-      </div>
+      <div class={`rounded-brand shadow-brand h-[320px] bg-gradient-to-br ${heroPh}`} aria-hidden="true"></div>
     </div>
   </section>
 
   <!-- ── HIGHLIGHTS ────────────────────────────────────────────────────────── -->
   <section class="section pt-0">
+    <h2 class="sr-only">{highlightsTitle}</h2>
     <div class="wrap grid grid-cols-1 md:grid-cols-3 gap-[26px]">
       {highlights.map(h => (
         <div class="surface p-7">

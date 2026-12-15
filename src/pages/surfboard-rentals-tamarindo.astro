@@ -13,7 +13,8 @@ const crumbs = [
 ]
 
 // Rental price: a flat $20 per day for every board (no hourly or weekly rates).
-// TODO: replace the [X]% placeholder with the real lesson-student discount.
+// TODO: once the client confirms the lesson-student discount %, state the number (copy now says "a discount").
+// `photo` = the real photo each board card still needs (not rendered until it exists).
 const boards = [
   {
     grad: 'bt1', photo: '[Photo: soft-top on the sand]',
@@ -50,8 +51,25 @@ const how = [
   { ico: '🛠️', b: 'Damage', p: "Normal wear is on us; major dings are the renter's responsibility. We'll explain at pickup." },
 ]
 
+const rentalService = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Surfboard Rental in Tamarindo',
+  serviceType: 'Surfboard rental',
+  description: 'Soft-top, funboard and shortboard rentals on Tamarindo Beach. Leash and wax included.',
+  provider: { '@id': 'https://www.outsidercustoms.com/#business' },
+  areaServed: 'Tamarindo, Guanacaste, Costa Rica',
+  url: 'https://www.outsidercustoms.com/surfboard-rentals-tamarindo',
+  offers: {
+    '@type': 'Offer',
+    price: '20',
+    priceCurrency: 'USD',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: '20', priceCurrency: 'USD', unitText: 'per day' },
+  },
+}
+
 const faqs = [
-  { question: 'How much does it cost to rent a surfboard in Tamarindo?', answer: 'A surfboard rental is $20 per day, for any board — soft-top, funboard or shortboard. A leash and wax are included, and lesson students get [X]% off for the rest of their trip. We rent by the day only; there are no hourly rates.' },
+  { question: 'How much does it cost to rent a surfboard in Tamarindo?', answer: 'A surfboard rental is $20 per day, for any board — soft-top, funboard or shortboard. A leash and wax are included, and lesson students get a discount for the rest of their trip. We rent by the day only; there are no hourly rates.' },
   { question: 'What surfboard should I rent as a beginner?', answer: "A soft-top longboard — every time. They're stable, easy to paddle and soft when you fall, which makes them the safest, most forgiving board to learn and practice on. We'll size it to you when you pick up." },
   { question: 'Where can I rent a surfboard in Tamarindo?', answer: 'Right on Tamarindo Beach from us — we\'re a surf school, so you pick up your board, paddle out, and drop it off at the same spot you surfed. No hauling a board across town. Message us on WhatsApp to reserve ahead, or just come find us.' },
   { question: 'Can I keep the surfboard overnight?', answer: "Yes — rent by the day and you can keep the board overnight at no extra charge. It's the move we recommend: the calmest, cleanest waves are often early morning, so having the board ready at dawn means you beat the crowds." },
@@ -67,6 +85,7 @@ const faqs = [
 <BaseLayout title={seo.title} description={seo.description} slug={seo.slug} keyfocus={seo.keyfocus} image={seo.image} synonyms={seo.synonyms} transparentNav={true}>
   <BreadcrumbSchema slot="head" items={crumbs} />
   <FAQSchema slot="head" items={faqs} />
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(rentalService)} />
 
   <div class="sl">
 
@@ -110,7 +129,7 @@ const faqs = [
         <div class="pt-note">
           <span>✓ <b>Leash &amp; wax included</b></span>
           <span>✓ <b>Overnight included</b> — keep it for the dawn session</span>
-          <span>✓ <b>Lesson students get [X]% off</b></span>
+          <span>✓ <b>Lesson students get a discount</b></span>
         </div>
       </div>
     </div>
@@ -120,11 +139,11 @@ const faqs = [
       <div class="wrap">
         <span class="eyebrow">Our Boards</span>
         <h2>Soft-tops, funboards &amp; shortboards</h2>
-        <p class="lead">We keep boards that match how most people actually surf Tamarindo — stable, fun and forgiving. Here's what we rent and who each one is for.</p>
+        <p class="lead">We keep boards that match how most people actually surf Tamarindo — stable, fun and forgiving. Here's what we rent and who each one is for. Every Tamarindo surf rental is the same $20 a day, with leash and wax included.</p>
         <div class="boards-grid">
           {boards.map(b => (
             <article class="bcard reveal">
-              <div class:list={['bcard-top', b.grad]}>{b.photo}</div>
+              <div class:list={['bcard-top', b.grad]} aria-hidden="true"></div>
               <div class="bcard-body">
                 <h3>{b.name}</h3>
                 <div class="tag">{b.tag}</div>
@@ -160,7 +179,7 @@ const faqs = [
         <div class="funnel-band reveal">
           <span class="eyebrow gold">Smart Move</span>
           <h2>Take a surf lesson, rent for less</h2>
-          <p>Students who take a lesson with us get [X]% off board rentals for the rest of their trip. Learn the basics properly, then keep practicing on your own — on a board we've already matched to you, at a lower rate. It's the cheapest way to actually <em>learn</em> to surf this trip, instead of renting a board, struggling alone, and giving up by day two.</p>
+          <p>Students who take a lesson with us get a discount on board rentals for the rest of their trip. Learn the basics properly, then keep practicing on your own — on a board we've already matched to you, at a lower rate. It's the cheapest way to actually <em>learn</em> to surf this trip, instead of renting a board, struggling alone, and giving up by day two.</p>
           <a href={ROUTES.SURF_LESSONS} class="lp-btn lp-btn-white">See Surf Lessons →</a>
         </div>
       </div>
@@ -214,10 +233,10 @@ const faqs = [
           <h2>Rent your surfboard in Tamarindo today</h2>
           <p>We're right on the beach with boards waxed and ready. Message us on WhatsApp to reserve one, or just come find us.</p>
           <div class="cta-ctas">
-            <a href={ROUTES.CONTACT} class="lp-btn lp-btn-sun">Message us on WhatsApp</a>
+            <a href="https://wa.me/50664405395" target="_blank" rel="noopener noreferrer" class="lp-btn lp-btn-sun">Message us on WhatsApp</a>
             <a href={ROUTES.SURF_LESSONS} class="lp-btn lp-btn-white">See Surf Lessons</a>
           </div>
-          <address>📍 Tamarindo Beach, Guanacaste, Costa Rica</address>
+          <address>📍 Pick up at C. Cardinal 100, Tamarindo, Guanacaste, Costa Rica · <a href="https://share.google/NzKRxWdrYtq9aI1sB" target="_blank" rel="noopener">Find us on Google</a></address>
         </div>
       </div>
     </section>
@@ -343,6 +362,7 @@ const faqs = [
   .cta-box p { color:rgba(255,255,255,.85); max-width:520px; margin:0 auto 28px; }
   .cta-ctas { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
   .cta-box address { margin-top:26px; font-style:normal; font-size:.86rem; color:rgba(255,255,255,.7); font-family:var(--font-mono); }
+  .cta-box address a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
 
   /* REVEAL */
   .reveal { opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }

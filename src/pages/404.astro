@@ -1,0 +1,37 @@
+---
+export const prerender = true
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { ROUTES } from '../lib/seo'
+
+const links = [
+  { href: ROUTES.SURF_LESSONS, label: 'Surf Lessons in Tamarindo', note: 'Private, semi-private, group & kids' },
+  { href: ROUTES.RENTALS, label: 'Surfboard Rentals', note: '$20 a day, leash & wax included' },
+  { href: ROUTES.BOOK, label: 'Book a Lesson', note: 'Pick a date and time online' },
+  { href: ROUTES.CONTACT, label: 'Contact Us', note: 'WhatsApp, email or come find us' },
+]
+---
+<BaseLayout
+  title="Page Not Found | Outsider Surf Academy"
+  description="This page doesn't exist. Find surf lessons, surfboard rentals and booking for Outsider Surf Academy in Tamarindo, Costa Rica."
+  slug="/404"
+  noindex={true}
+>
+  <section class="section">
+    <div class="wrap text-center" style="max-width:760px">
+      <span class="eyebrow">Error 404</span>
+      <h1 class="font-display font-semibold" style="font-size:clamp(2rem,4.4vw,3rem)">This wave already broke</h1>
+      <p class="lead mx-auto mt-5">The page you're looking for doesn't exist or has moved. Here's where most people are heading:</p>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10 text-left list-none p-0">
+        {links.map(l => (
+          <li>
+            <a href={l.href} class="surface block p-5 hover:-translate-y-1 transition-transform">
+              <span class="block font-bold text-ink">{l.label} →</span>
+              <span class="block text-sm text-ink-soft mt-1">{l.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10"><a href={ROUTES.HOME} class="btn btn-sun">Back to the homepage</a></p>
+    </div>
+  </section>
+</BaseLayout>

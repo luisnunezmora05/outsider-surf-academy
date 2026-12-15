@@ -23,36 +23,10 @@ const crumbs = [
   { name: 'Contact', href: ROUTES.CONTACT },
 ]
 
-const localBusiness = {
-  '@context': 'https://schema.org',
-  '@type': ['LocalBusiness', 'SportsActivityLocation'],
-  '@id': 'https://www.outsidercustoms.com/#business',
-  name: 'Outsider Surf Academy',
-  url: 'https://www.outsidercustoms.com',
-  image: 'https://www.outsidercustoms.com/images/hero-home.jpg',
-  telephone: PHONE_E164,
-  email: EMAIL,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'C. Cardinal 100',
-    addressLocality: 'Tamarindo',
-    addressRegion: 'Provincia de Guanacaste',
-    postalCode: '50309',
-    addressCountry: 'CR',
-  },
-  openingHoursSpecification: [{
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '08:00',
-    closes: '17:00',
-  }],
-  sameAs: [INSTAGRAM, 'https://www.google.com/search?kgmid=/g/11ts0fd15h'],
-}
 ---
 
 <BaseLayout title={seo.title} description={seo.description} slug={seo.slug} keyfocus={seo.keyfocus} image={seo.image} synonyms={seo.synonyms} transparentNav={true}>
   <BreadcrumbSchema slot="head" items={crumbs} />
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
 
   <div class="sl">
 
