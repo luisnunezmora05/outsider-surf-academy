@@ -6,11 +6,21 @@ import { Image } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
 import { seoData, ROUTES } from '../lib/seo'
 import dayAtSchoolCover from '../assets/images/blog/a-day-at-our-surf-school/surfer-riding-wave-tamarindo.jpg'
+import surfCultureCover from '../assets/images/blog/tamarindo-surf-culture/sunset-boats-tamarindo-bay.jpg'
 
 const seo = seoData.blog
 
-// Add posts here as you publish them. Each links to /src/pages/blog/<slug>.astro
+// Add posts here as you publish them, newest first. Each links to /src/pages/blog/<slug>.astro
 const posts: { slug: string; category: string; title: string; excerpt: string; date: string; image: ImageMetadata; imageAlt: string }[] = [
+  {
+    slug: '/blog/tamarindo-surf-culture',
+    category: 'Surf Culture',
+    title: 'Tamarindo Surf Culture: More Than Waves, a Way of Life',
+    excerpt: 'Shapers, instructors, locals and travelers: the story of a surf town, its people, and the ocean that brings them together.',
+    date: 'December 16, 2026',
+    image: surfCultureCover,
+    imageAlt: 'Sun setting over Tamarindo Bay with fishing boats on the horizon',
+  },
   {
     slug: '/blog/a-day-at-our-surf-school',
     category: 'Surf Life',

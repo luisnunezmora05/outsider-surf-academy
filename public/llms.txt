@@ -26,6 +26,7 @@
 - [Book Now](https://www.outsidercustoms.com/book-now): Reserve a surf lesson online.
 - [Contact](https://www.outsidercustoms.com/contact): Location, map, WhatsApp and email.
 - [Blog](https://www.outsidercustoms.com/blog)
+- [Tamarindo Surf Culture](https://www.outsidercustoms.com/blog/tamarindo-surf-culture): The people behind Tamarindo surf culture, from shapers and instructors to locals and travelers.
 - [A Day at Our Surf School](https://www.outsidercustoms.com/blog/a-day-at-our-surf-school): A typical day at the school in Tamarindo, from wildlife walks and beginner waves to sunset.
 
 ## Optional
