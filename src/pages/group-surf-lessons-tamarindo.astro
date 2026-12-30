@@ -29,7 +29,7 @@ const perfectFor = [
 ]
 
 const steps = [
-  { n: '01', h: 'Meet your group & gear up', p: 'We introduce the group, check everyone\'s experience, and hand out boards and rash guards. The "strangers" already feel like teammates.' },
+  { n: '01', h: 'Meet your group & gear up', p: 'We introduce the group, check everyone\'s experience, and hand out boards and rash guards: one instructor for every 4 of you.' },
   { n: '02', h: 'Safety & sand (20 min)', p: 'Ocean safety, currents, right-of-way, and the basics — paddling, positioning and the pop-up, practiced on the sand.' },
   { n: '03', h: 'Catching waves together', p: 'Into the water as a group. Your instructor moves between you — and the whole group cheers when someone stands up.' },
   { n: '04', h: 'Feedback before you go', p: 'Quick, personal pointers for each of you. Many travelers book a second lesson on the spot.' },
@@ -37,13 +37,13 @@ const steps = [
 
 const faqs = [
   { question: 'How much does a group surf lesson cost in Tamarindo?', answer: 'A group lesson starts at $50 per person — the most affordable way to learn to surf with us. That includes the board, rash guard, leash, wax, your bilingual instructor and session photos. No extra equipment fees at the beach.' },
-  { question: 'How big is a group surf lesson?', answer: 'Smaller than you\'d expect — we cap group lessons at 4 students per instructor. "Group" never means a crowd here. A small ratio is the only way everyone actually catches waves and gets real coaching, instead of waiting while one instructor juggles ten beginners.' },
-  { question: "Is a group surf lesson a good idea if I'm traveling alone?", answer: "It's one of the best things a solo traveler can do in Tamarindo. You're paired with other travelers at a similar level, so you learn alongside people in the same boat — and surfing together is a fast way to make friends. Plenty of solo surfers leave with a new crew and dinner plans." },
-  { question: 'Will I be in a group with strangers, or just my friends?', answer: "In a group lesson you'll learn alongside other travelers — that's why it's the cheapest, most social option. But it stays small (max 4 per instructor) and we pair by level. If you'd rather keep it to just your own friends or family, that's our semi-private lesson instead." },
-  { question: 'Are group surf lessons good for complete beginners?', answer: 'Yes — most people in a group lesson are complete beginners too. With a 4-to-1 ratio and groups paired by level, nobody gets left behind. Your instructor makes sure every person gets pushed into waves, not just the fast learners.' },
+  { question: 'How big is a group surf lesson?', answer: 'Group lessons are for 4 or more people, and we never put more than 4 students with one instructor. Bring 8 and you get 2 instructors. "Group" never means a crowd here. A small ratio is the only way everyone actually catches waves and gets real coaching, instead of waiting while one instructor juggles ten beginners.' },
+  { question: "Can I book a group lesson if I'm traveling alone?", answer: "Group lessons are booked for 4 or more people. If you're traveling solo, a private lesson is the fastest way to learn, or message us on WhatsApp and we'll tell you your options for that day." },
+  { question: 'How many instructors will our group get?', answer: "One instructor for every 4 students. A group of 4 gets one instructor, a group of 8 gets two, and so on, so everyone gets real coaching. If you'd rather have more attention per person, the semi-private lesson is the step up." },
+  { question: 'Are group surf lessons good for complete beginners?', answer: 'Yes — most people in a group lesson are complete beginners too. With a maximum of 4 students per instructor, nobody gets left behind. Your instructor makes sure every person gets pushed into waves, not just the fast learners.' },
   { question: 'Can I book a group lesson for a bachelor party, family or company?', answer: "Absolutely — for 4 or more we arrange multiple instructors so everyone surfs at the same time, with a group rate. It's a top group activity in Tamarindo for bachelor and bachelorette parties, families, friends and company retreats. Message us with your numbers and dates and we'll build a custom plan." },
   { question: 'What time are group surf lessons in Tamarindo?', answer: "We run them daily, with start times through the day — typically 8am, 10am, 1pm and 3pm. We'll point you to the slot with the best tide for beginners that day, since that's when you'll catch the most waves. Message us and we'll confirm the next available time." },
-  { question: "What's included in a group surf lesson?", answer: "Everything — a lower price doesn't mean less gear. Your lesson includes a soft-top board matched to your size, rash guard, leash, wax, your spot in a small group of max 4, session photos and a certified bilingual instructor. You just bring a swimsuit, reef-safe sunscreen and water." },
+  { question: "What's included in a group surf lesson?", answer: "Everything — a lower price doesn't mean less gear. Your lesson includes a soft-top board matched to your size, rash guard, leash, wax, a maximum of 4 students per instructor, session photos and a certified bilingual instructor. You just bring a swimsuit, reef-safe sunscreen and water." },
   { question: 'How long is a group surf lesson?', answer: 'About 90 minutes — it starts with a 15-minute safety-and-technique briefing on the sand, then the rest is in the water surfing. With our small group size, you spend most of those 90 minutes catching waves rather than waiting your turn.' },
   { question: 'Will I actually stand up in a group lesson, or is private better?', answer: 'Most people stand up and ride in their first group lesson — our small 4:1 ratio means your instructor gets everyone onto waves. A private lesson gives even more one-on-one attention if you\'re nervous, but for standing up on day one, a group lesson does the job for the great majority of beginners.' },
 ]
@@ -80,7 +80,7 @@ const faqs = [
         <div class="bookband-grid">
           <div class="bb-item"><div class="bb-k">Price</div><div class="bb-v">from $50 <small>/ person</small></div></div>
           <div class="bb-item"><div class="bb-k">Duration</div><div class="bb-v">~90 min</div></div>
-          <div class="bb-item"><div class="bb-k">Group size</div><div class="bb-v">max 4 <small>per instructor</small></div></div>
+          <div class="bb-item"><div class="bb-k">Group size</div><div class="bb-v">4+ <small>· max 4 per instructor</small></div></div>
           <div class="bb-item"><div class="bb-k">Daily times</div><div class="bb-v">8 · 10 · 1 · 3</div></div>
           <a href={ROUTES.BOOK} class="lp-btn lp-btn-sun">Book Now</a>
         </div>
@@ -106,15 +106,15 @@ const faqs = [
       <div class="wrap strangers-inner">
         <div>
           <span class="eyebrow gold">The Honest Answer</span>
-          <h2>Will I be put in a group with strangers?</h2>
-          <p>Yes — and that's kind of the point.</p>
-          <p>In a group lesson you learn alongside other travelers, which is exactly why it costs less and why it's the most social option. But "group" here means small: a maximum of <strong>4 students per instructor</strong>. We also pair groups by experience, so you're with people at roughly your level — no advanced surfers leaving you behind.</p>
-          <div class="tipbox">🍽️ Plenty of solo travelers book a group lesson and leave with a few new friends and a dinner plan. Want just your own crew instead? That's a <a href={ROUTES.SEMI_PRIVATE}>semi-private lesson</a>.</div>
+          <h2>One instructor for every 4 students</h2>
+          <p>That's the rule that makes a group lesson work.</p>
+          <p>Group lessons are for 4 or more people, and we never put more than <strong>4 students with one instructor</strong>. Bring 8 friends and you get 2 instructors; bring 12 and you get 3. That's why a group lesson costs less without turning into a crowded class where you wait your turn.</p>
+          <div class="tipbox">🍽️ Coming as a couple or with 2–3 friends? A <a href={ROUTES.SEMI_PRIVATE}>semi-private lesson</a> keeps it to just your own crew. Traveling solo? A <a href={ROUTES.PRIVATE}>private lesson</a> is the fastest way to learn.</div>
         </div>
         <div class="strangers-card reveal">
           <div class="row"><div class="ic">👥</div><div><b>Max 4 per instructor</b><span>Small enough that everyone catches waves and gets real coaching.</span></div></div>
           <div class="row"><div class="ic">⚖️</div><div><b>Paired by level</b><span>You learn with people at your pace — nobody gets left behind.</span></div></div>
-          <div class="row"><div class="ic">🎉</div><div><b>Social by design</b><span>The fun, low-pressure way to learn — and to meet other travelers.</span></div></div>
+          <div class="row"><div class="ic">🎉</div><div><b>Social by design</b><span>The fun, low-pressure way to learn with your friends, family or team.</span></div></div>
         </div>
       </div>
     </section>
@@ -200,12 +200,12 @@ const faqs = [
             <span class="badge">You're here</span>
             <span class="tag">Group · from $50</span>
             <h3>Most social &amp; best value</h3>
-            <p>A small group of up to 4 that may include other travelers. Best for solo travelers, backpackers and the budget-conscious.</p>
+            <p>Groups of 4 or more, with a maximum of 4 students per instructor. Best for friends, families and the budget-conscious.</p>
           </div>
           <div class="cmp reveal">
             <span class="tag tag-teal">Semi-private · from $65</span>
             <h3>Just your own crew</h3>
-            <p>Your group of 2–3, no strangers, more personal attention. Best for couples and friends.</p>
+            <p>Just your own group of 2 or more, no strangers, more personal attention. Best for couples and friends.</p>
             <a href={ROUTES.SEMI_PRIVATE}>See semi-private →</a>
           </div>
           <div class="cmp reveal">
@@ -236,7 +236,6 @@ const faqs = [
         <span class="eyebrow">Reviews</span>
         <h2>What our students say</h2>
         <div class="testi-grid">
-          <div class="testi reveal"><div class="stars">★★★★★</div><p>"Booked a group lesson solo and ended up surfing with three other travelers — we all stood up, cheered each other on, and got dinner together after. Best afternoon of my trip."</p><footer>Jake M.<span>Seattle, USA · Google</span></footer></div>
           <div class="testi reveal"><div class="stars">★★★★★</div><p>"Backpacking on a budget and this was such great value. Only four of us with one instructor, so I got real coaching — not a crowded beach. Stood up on my second wave!"</p><footer>Sophie L.<span>London, UK · Google</span></footer></div>
           <div class="testi reveal"><div class="stars">★★★★★</div><p>"Did the group lesson with a few friends. Relaxed, fun and the instructor made sure every single one of us caught waves. Can't recommend Outsider enough."</p><footer>Carlos R.<span>Toronto, Canada · Google</span></footer></div>
         </div>

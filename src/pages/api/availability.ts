@@ -2,8 +2,7 @@ export const prerender = false
 
 import type { APIRoute } from 'astro'
 import { isSupabaseConfigured, missingSupabaseEnv, supabase } from '../../lib/supabase'
-import { getClassTypeById, getClassTypes } from '../../lib/classTypes'
-import { INSTRUCTORS_PER_SLOT, instructorsUsed, isLesson, loadLessonContext } from '../../lib/instructorCapacity'
+import { getClassTypeById } from '../../lib/classTypes'
 
 export const GET: APIRoute = async ({ url }) => {
   const classTypeId = url.searchParams.get('classTypeId') ?? ''
@@ -75,9 +74,7 @@ export const GET: APIRoute = async ({ url }) => {
   const minDate = new Date()
   minDate.setHours(minDate.getHours() + minAdvanceHours)
 
-  // Lessons share the instructor pool across private, semi-private and group (see instructorCapacity.ts)
-  const lessonCtx = isLesson(classType) ? await loadLessonContext(date, isoDow, await getClassTypes()) : null
-  if (isLesson(classType) && !lessonCtx) return json({ error: 'Database error' }, 500)
+  const unlimitedSlots = classType.category === 'lesson'
 
   const slots = activeSlots.map(slot => {
     const time = slot.start_time.slice(0, 5)
@@ -85,26 +82,14 @@ export const GET: APIRoute = async ({ url }) => {
     const capacity = Math.max(0, Number(slot.capacity ?? classType.max_capacity ?? 1))
     const booked = bookedByTime.get(time) ?? 0
     const bookingMode = slot.booking_mode === 'exclusive' ? 'exclusive' : 'shared'
-    let remaining = Math.max(0, capacity - booked)
-    let hasCapacity: boolean
-
-    if (lessonCtx) {
-      const freeInstructors = INSTRUCTORS_PER_SLOT - instructorsUsed(lessonCtx.bookings, time, lessonCtx.modeOf)
-      if (bookingMode === 'exclusive') {
-        // each booking gets its own instructor; capacity is the size limit of one booking
-        remaining = freeInstructors > 0 ? capacity : 0
-        hasCapacity = freeInstructors > 0 && requestedParticipants <= capacity
-      } else {
-        // joining a running group session needs no extra instructor; opening a new one does
-        if (booked === 0 && freeInstructors <= 0) remaining = 0
-        hasCapacity = requestedParticipants <= remaining
-      }
-    } else {
-      hasCapacity =
-        bookingMode === 'exclusive'
-          ? booked === 0 && requestedParticipants <= capacity
-          : requestedParticipants <= remaining
-    }
+    // Lessons take every booking: the school assigns as many instructors as needed,
+    // so a lesson slot is never "full" (group size limits are checked per booking).
+    const remaining = unlimitedSlots ? null : Math.max(0, capacity - booked)
+    const hasCapacity = unlimitedSlots
+      ? true
+      : bookingMode === 'exclusive'
+        ? booked === 0 && requestedParticipants <= capacity
+        : requestedParticipants <= (remaining ?? 0)
 
     return {
       time,

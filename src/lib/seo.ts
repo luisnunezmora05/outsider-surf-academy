@@ -79,7 +79,7 @@ export const SEO: Record<string, PageSEO> = {
   '/group-surf-lessons-tamarindo': {
     title: 'Group Surf Lessons in Tamarindo | Outsider Surf Academy',
     description:
-      'Fun group surf lessons in Tamarindo — never more than 4 students per instructor. All equipment included. Great for friends and solo travelers.',
+      'Fun group surf lessons in Tamarindo — never more than 4 students per instructor. Groups of 4 or more, all equipment included.',
     keyfocus: 'group surf lessons tamarindo',
     synonyms: ['beginner group surf lessons tamarindo', 'cheap surf lessons tamarindo'],
     related: ['surf lessons for friends tamarindo', 'solo traveler surf lessons tamarindo'],

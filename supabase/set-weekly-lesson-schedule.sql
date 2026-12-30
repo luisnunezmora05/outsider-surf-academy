@@ -1,10 +1,14 @@
 -- Lesson catalog + weekly schedule for the three lesson products (December 2026).
 -- Run this in the Supabase SQL editor. Safe to re-run.
 --
--- Product        Price/person  People per booking  Per time slot                 Duration
--- private-surf   $80           1                   1 booking  (exclusive)       90 min
--- semi-private   $65           2–3                 1 booking  (exclusive, ≤3)   90 min
--- group          $50           1–4                 4 people   (shared)          90 min
+-- Product        Price/person  People per booking  Duration
+-- private-surf   $80           1                   90 min
+-- semi-private   $65           2–20 (open)         90 min
+-- group          $50           4–20 (open)         90 min
+--
+-- Lesson time slots never fill up: the site takes every booking and the school assigns as many
+-- instructors as needed (api/availability.ts + api/bookings/create.ts skip slot capacity for
+-- category = 'lesson'). weekly_slots.capacity is informational for lessons.
 --
 -- Schedule (all three): Monday–Sunday at 8:00 AM, 10:00 AM, 1:00 PM, 3:00 PM.
 -- day_of_week is ISO: 1 = Monday … 7 = Sunday.
@@ -24,9 +28,9 @@ where id = 'private-surf';
 update class_types set
   name = 'Semi-Private Surf Lesson',
   price_per_person = 65, price_tiers = null,
-  min_participants_per_booking = 2, max_participants_per_booking = 3, max_capacity = 3,
+  min_participants_per_booking = 2, max_participants_per_booking = 20, max_capacity = 20,
   duration_minutes = 90,
-  description = 'Just your group of 2–3 friends or family with one instructor. No strangers, more waves for everyone.',
+  description = 'Just your own group of 2 or more, friends or family, with your instructor. No strangers.',
   included = ARRAY['Soft-top surfboard', 'Rash guard', 'Leash & wax', 'Certified bilingual instructor', 'Session photos']::text[],
   active = true, sort_order = 20
 where id = 'semi-private';
@@ -34,9 +38,9 @@ where id = 'semi-private';
 update class_types set
   name = 'Group Surf Lesson',
   price_per_person = 50, price_tiers = null,
-  min_participants_per_booking = 1, max_participants_per_booking = 4, max_capacity = 4,
+  min_participants_per_booking = 4, max_participants_per_booking = 20, max_capacity = 20,
   duration_minutes = 90,
-  description = 'Small group of up to 4 travelers per instructor: the social, budget-friendly way to learn. Solo travelers welcome.',
+  description = 'Group lesson for 4 or more: the social, budget-friendly way to learn together.',
   included = ARRAY['Soft-top surfboard', 'Rash guard', 'Leash & wax', 'Certified bilingual instructor', 'Session photos']::text[],
   active = true, sort_order = 30
 where id = 'group';
@@ -47,8 +51,8 @@ where class_type_id in ('private-surf', 'semi-private', 'group');
 insert into weekly_slots (class_type_id, day_of_week, start_time, capacity, booking_mode)
 select p.class_type_id, d.day_of_week, t.start_time::time, p.capacity, p.booking_mode
 from (values ('private-surf', 1, 'exclusive'),
-             ('semi-private', 3, 'exclusive'),
-             ('group',        4, 'shared')) as p(class_type_id, capacity, booking_mode)
+             ('semi-private', 20, 'exclusive'),
+             ('group',        20, 'shared')) as p(class_type_id, capacity, booking_mode)
 cross join (values (1),(2),(3),(4),(5),(6),(7)) as d(day_of_week)
 cross join (values ('08:00:00'),('10:00:00'),('13:00:00'),('15:00:00')) as t(start_time);
 
