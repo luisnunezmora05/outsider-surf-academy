@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro'
 import { isSupabaseConfigured, supabase } from '../../../lib/supabase'
 import { getClassTypes, calculateTotal } from '../../../lib/classTypes'
 import { getMinParticipants, getMaxParticipants } from '../../../lib/classTypeHelpers'
+import { INSTRUCTORS_PER_SLOT, instructorsUsed, isLesson, loadLessonContext, type LessonContext } from '../../../lib/instructorCapacity'
 import { createPayPalOrder } from '../../../lib/paypalService'
 import {
   sendAdminCartSummaryEmail,
@@ -69,6 +70,7 @@ export const POST: APIRoute = async ({ request }) => {
   const classTypes = await getClassTypes()
   const classTypeMap = new Map(classTypes.map(ct => [ct.id, ct]))
   const normalizedItems: NormalizedBookingItem[] = []
+  const lessonContexts = new Map<string, LessonContext | null>()
 
   for (const raw of rawItems) {
     const classTypeId = String(raw.classTypeId ?? '')
@@ -133,11 +135,34 @@ export const POST: APIRoute = async ({ request }) => {
         .reduce((sum, item) => sum + item.participants, 0)
       const remaining = Math.max(0, capacity - alreadyBooked - sameRequestParticipants)
 
-      if (bookingMode === 'exclusive' && (alreadyBooked > 0 || sameRequestParticipants > 0)) {
-        return json({ error: `${classType.name} at ${timeSlot} is already reserved.` }, 400)
-      }
-      if (participants > capacity || participants > remaining) {
-        return json({ error: `Only ${remaining} spot${remaining === 1 ? '' : 's'} left for ${classType.name} at ${timeSlot}.` }, 400)
+      if (isLesson(classType)) {
+        // Lessons share the instructor pool per time slot (see instructorCapacity.ts)
+        if (!lessonContexts.has(date)) lessonContexts.set(date, await loadLessonContext(date, isoDow, classTypes))
+        const ctx = lessonContexts.get(date)
+        if (!ctx) return json({ error: 'Database error while validating booking item' }, 500)
+        const rows = [
+          ...ctx.bookings,
+          ...normalizedItems
+            .filter(item => item.date === date && ctx.lessonIds.has(item.classTypeId))
+            .map(item => ({ classTypeId: item.classTypeId, time: item.timeSlot, participants: item.participants })),
+        ]
+        const freeInstructors = INSTRUCTORS_PER_SLOT - instructorsUsed(rows, timeSlot, ctx.modeOf)
+        const joinsRunningGroup = bookingMode === 'shared' && alreadyBooked + sameRequestParticipants > 0
+        if (freeInstructors <= 0 && !joinsRunningGroup) {
+          return json({ error: `${classType.name} at ${timeSlot} is fully booked.` }, 400)
+        }
+        // exclusive: capacity is the size of one booking; shared: seats left in the group session
+        const left = bookingMode === 'shared' ? remaining : capacity
+        if (participants > left) {
+          return json({ error: `Only ${left} spot${left === 1 ? '' : 's'} left for ${classType.name} at ${timeSlot}.` }, 400)
+        }
+      } else {
+        if (bookingMode === 'exclusive' && (alreadyBooked > 0 || sameRequestParticipants > 0)) {
+          return json({ error: `${classType.name} at ${timeSlot} is already reserved.` }, 400)
+        }
+        if (participants > capacity || participants > remaining) {
+          return json({ error: `Only ${remaining} spot${remaining === 1 ? '' : 's'} left for ${classType.name} at ${timeSlot}.` }, 400)
+        }
       }
     }
 
